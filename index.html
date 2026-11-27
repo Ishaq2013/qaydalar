@@ -32,6 +32,39 @@
         h1 {
             text-align: center;
         }
+
+        ::selection {
+            color: #010047;
+            background: #c28700;
+        }
+
+        @media (max-width: 1030px) {
+            body {
+                padding: 15px 12px 75px;
+                background-image: 
+                radial-gradient(120px at top left,     #c28700, transparent),
+                radial-gradient(120px at top right,    #c28700, transparent),
+                radial-gradient(120px at bottom right, #c28700, transparent),
+                radial-gradient(120px at bottom left,  #c28700, transparent);
+            }
+
+            ul {
+                padding: 18px 16px;
+                border-radius: 18px;
+            }
+
+            li {
+                font-size: 0.95rem;
+                padding: 9px 0;
+            }
+
+            .loqo {
+                width: 55px;
+                height: 55px;
+                bottom: 8px;
+                right: 8px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -51,6 +84,6 @@
             <li>⏳ Qapıda 10 saniyədən artıq sabit qalmaq olmaz, hücuma çıxmalısınız — əks halda qol vurmaq olmaz!</li>
         </ul>
         <img src="loqo1_seffaf_fon.png" alt="Image"
-        style="position: fixed; bottom: 0; right: 0; width: 100px; height: 100px;">
+        style="position: fixed; bottom: 0; right: 0; width: 100px; height: 100px;" class="loqo">
 </body>
 </html>
