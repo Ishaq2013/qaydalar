@@ -30,9 +30,10 @@
         h1 {
             text-align: center;
             font-size: clamp(1.35rem, 5vw, 2.2rem);
-            margin: 10px 0 25px;
+            max-width: calc(100% - 260px);
+            margin: 10px auto 25px;
             letter-spacing: 0.5px;
-            flex-wrap: wrap;
+            overflow-wrap: break-word;
         }
 
         ol {
@@ -126,6 +127,9 @@
             div.poll-box { padding: 18px 16px; }
             li { font-size: 0.95rem; padding: 9px 0; }
             img.corner-logo { width: 55px; height: 55px; bottom: 8px; right: 8px; }
+            h1 {
+                max-width: calc(100% - 150px);
+            }
         }
         ::selection {
             color: #010047;
