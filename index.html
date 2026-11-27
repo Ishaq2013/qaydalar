@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="az">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="favicon.png">
     <title>Dambılçik</title>
     <style>
+        * { box-sizing: border-box; }
+
         body {
             margin: 0;
+            padding: 20px 15px 90px;
             min-height: 100vh;
             color: #c28700;
             font-family: system-ui, -apple-system, sans-serif;
@@ -18,54 +21,114 @@
                 radial-gradient(200px at bottom right, #c28700, #c28700, transparent),
                 radial-gradient(200px at bottom left, #c28700, #c28700, transparent);
             background-attachment: fixed;
-            overflow: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: clamp(1.35rem, 5vw, 2.2rem);
+            margin: 10px 0 25px;
+            letter-spacing: 0.5px;
         }
 
         ol {
             max-width: 750px;
-            margin: 50px auto;
-            padding: 35px;
-            background: rgba(15, 23, 42, 0.8);
+            margin: 0 auto 25px;
+            padding: 25px 30px 25px 50px;
+            background: rgba(15, 23, 42, 0.85);
             border: 2px solid #c28700;
             border-radius: 24px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
         }
 
-        h1 {
+        ol li::marker {
+            color: #c28700;
+            font-weight: bold;
+        }
+
+        li {
+            font-size: 1.05rem;
+            line-height: 1.5;
+            padding: 10px 0;
+            border-bottom: 1px solid #c28700;
+        }
+
+        li:last-child { border-bottom: none; padding-bottom: 0; }
+
+        div.poll-box {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 22px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 2px solid #c28700;
+            border-radius: 24px;
             text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
         }
 
-        ::selection {
-            color: #010047;
+        div.poll-box h2 {
+            margin: 0 0 15px;
+            font-size: 1.25rem;
+        }
+
+        div.btns {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: 2px solid #c28700;
+            background: transparent;
+            color: #c28700;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: rgba(194, 135, 0, 0.2);
+        }
+
+        button.active {
             background: #c28700;
+            color: #010047;
         }
 
-        @media (max-width: 1030px) {
+        img.corner-logo {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            z-index: 10;
+        }
+
+        @media (max-width: 600px) {
             body {
                 padding: 15px 12px 75px;
                 background-image: 
-                radial-gradient(120px at top left,     #c28700, transparent),
-                radial-gradient(120px at top right,    #c28700, transparent),
-                radial-gradient(120px at bottom right, #c28700, transparent),
-                radial-gradient(120px at bottom left,  #c28700, transparent);
+                    radial-gradient(120px at top left, #c28700, #c28700, transparent),
+                    radial-gradient(120px at top right, #c28700, #c28700, transparent),
+                    radial-gradient(120px at bottom right, #c28700, #c28700, transparent),
+                    radial-gradient(120px at bottom left, #c28700, #c28700, transparent);
             }
-
-            ol {
-                padding: 18px 30px;
-                border-radius: 24px;
-            }
-
-            li {
-                font-size: 0.95rem;
-                padding: 9px 0;
-            }
-
-            img.loqo {
-                width: 55px;
-                height: 55px;
-                bottom: 8px;
-                right: 8px;
-            }
+            ol, div.poll-box { padding: 18px 16px 18px 36px; border-radius: 18px; }
+            div.poll-box { padding: 18px 16px; }
+            li { font-size: 0.95rem; padding: 9px 0; }
+            img.corner-logo { width: 55px; height: 55px; bottom: 8px; right: 8px; }
+        }
+        ::selection {
+            color: #010047;
+            background: #c28700;
         }
     </style>
 </head>
@@ -73,19 +136,95 @@
     <header>
         <h1>DAMBILÇİK LEAGUE QAYDALARI</h1>
     </header>
-        <ol>
-            <li>🥅 Qapı mini olur.</li>
-            <li>⚽ Top mini olur.</li>
-            <li>🎯 Penaltidə qapı boş olur, oyunçu qapıya arxası dönük vəziyyətdə dabanla vurur.</li>
-            <li>🟨 İki sarı vərəqə qırmızı vərəqə sayılır.</li>
-            <li>🟥 Qırmızı vərəqə bir penaltiyə səbəb olur.</li>
-            <li>⏱️ Oyun vaxtı 2 dəqiqə olur.</li>
-            <li>🏆 Hər qələbəyə 3 xal verilir, məğlubiyyət 0 xaldır.</li>
-            <li>🤝 Heç-heçə 1 xaldır.</li>
-            <li>🚫 Qapıda yatmaq olmaz!</li>
-            <li>⏳ Qapıda 10 saniyədən artıq sabit qalmaq olmaz, hücuma çıxmalısınız — əks halda qol vurmaq olmaz!</li>
-        </ol>
-        <img src="loqo1_seffaf_fon.png" alt="Image"
-        style="position: fixed; bottom: 0; right: 0; width: 100px; height: 100px;" class="loqo">
+
+    <ol>
+        <li>🥅 Qapı mini olur.</li>
+        <li>⚽ Top mini olur.</li>
+        <li>🎯 Penaltidə qapı boş olur, oyunçu qapıya arxası dönük vəziyyətdə dabanla vurur.</li>
+        <li>🟨 İki sarı vərəqə qırmızı vərəqə sayılır.</li>
+        <li>🟥 Qırmızı vərəqə bir penaltiyə səbəb olur.</li>
+        <li>⏱️ Oyun vaxtı 2 dəqiqə olur.</li>
+        <li>🏆 Hər qələbəyə 3 xal verilir.</li>
+        <li>😔 Məğlubiyyət 0 xaldır.</li>
+        <li>🤝 Heç-heçə 1 xaldır.</li>
+        <li>🚫 Qapıda yatmaq olmaz!</li>
+        <li>⏳ Qapıda 10 saniyədən artıq sabit qalmaq olmaz, hücuma çıxmalısınız — əks halda qol vurmaq olmaz!</li>
+    </ol>
+
+    <div class="poll-box">
+        <h2>Qaydalarla razısınız?</h2>
+        <div class="btns">
+            <button id="agreeBtn" onclick="vote('agree')">✅ Razıyam (<span id="agreeCount">0</span>)</button>
+            <button id="disagreeBtn" onclick="vote('disagree')">❌ Razı deyiləm (<span id="disagreeCount">0</span>)</button>
+        </div>
+    </div>
+
+    <img src="loqo1_seffaf_fon.png" alt="Loqo" class="corner-logo">
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import { getDatabase, ref, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBRw10pHkLd7MXx6gbLKCY0rZY7iHjmoow",
+            authDomain: "dambilcik.firebaseapp.com",
+            databaseURL: "https://dambilcik-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "dambilcik",
+            storageBucket: "dambilcik.firebasestorage.app",
+            messagingSenderId: "774462503533",
+            appId: "1:774462503533:web:d1e735faeb1e2b53dbdd64",
+            measurementId: "G-EETL0TYX9D"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const votesRef = ref(db, "votes");
+        const STORAGE_KEY = "dambilcik_vote_choice";
+
+        onValue(votesRef, (snapshot) => {
+            const data = snapshot.val() || { agree: 0, disagree: 0 };
+            document.getElementById("agreeCount").textContent = data.agree || 0;
+            document.getElementById("disagreeCount").textContent = data.disagree || 0;
+            updateButtons();
+        });
+
+        function updateButtons() {
+            const choice = localStorage.getItem(STORAGE_KEY);
+            document.getElementById("agreeBtn").classList.toggle("active", choice === "agree");
+            document.getElementById("disagreeBtn").classList.toggle("active", choice === "disagree");
+        }
+
+        window.vote = function(clickedChoice) {
+            const prevChoice = localStorage.getItem(STORAGE_KEY);
+            const isRemoving = prevChoice === clickedChoice;
+
+            runTransaction(votesRef, (currentData) => {
+                if (!currentData) {
+                    currentData = { agree: 0, disagree: 0 };
+                }
+
+                if (prevChoice === "agree" && currentData.agree > 0) {
+                    currentData.agree--;
+                } else if (prevChoice === "disagree" && currentData.disagree > 0) {
+                    currentData.disagree--;
+                }
+
+                if (!isRemoving) {
+                    currentData[clickedChoice] = (currentData[clickedChoice] || 0) + 1;
+                }
+
+                return currentData;
+            }).then(() => {
+                if (isRemoving) {
+                    localStorage.removeItem(STORAGE_KEY);
+                } else {
+                    localStorage.setItem(STORAGE_KEY, clickedChoice);
+                }
+                updateButtons();
+            });
+        };
+
+        updateButtons();
+    </script>
 </body>
 </html>
