@@ -12,7 +12,7 @@
             margin: 0;
             padding: 20px 15px 90px;
             min-height: 100vh;
-            color: #c28700;
+            color: #ffb300;
             font-family: system-ui, -apple-system, sans-serif;
             background-color: #010047;
             background-image: 
@@ -41,13 +41,13 @@
             margin: 0 auto 25px;
             padding: 25px 30px 25px 50px;
             background: rgba(15, 23, 42, 0.85);
-            border: 2px solid #c28700;
+            border: 4px solid #ffb300;
             border-radius: 24px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
         }
 
         ol li::marker {
-            color: #c28700;
+            color: #ffb300;
             font-weight: bold;
         }
 
@@ -55,7 +55,7 @@
             font-size: 1.05rem;
             line-height: 1.5;
             padding: 10px 0;
-            border-bottom: 1px solid #c28700;
+            border-bottom: 2.5px solid #ffb300;
         }
 
         li:last-child { border-bottom: none; padding-bottom: 0; }
@@ -65,7 +65,7 @@
             margin: 0 auto;
             padding: 22px;
             background: rgba(15, 23, 42, 0.85);
-            border: 2px solid #c28700;
+            border: 2px solid #ffb300;
             border-radius: 24px;
             text-align: center;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
@@ -86,9 +86,9 @@
         button {
             padding: 12px 24px;
             border-radius: 12px;
-            border: 2px solid #c28700;
+            border: 2px solid #ffb300;
             background: transparent;
-            color: #c28700;
+            color: #ffb300;
             font-size: 1rem;
             font-weight: bold;
             cursor: pointer;
@@ -100,7 +100,7 @@
         }
 
         button.active {
-            background: #c28700;
+            background: #ffb300;
             color: #010047;
         }
 
@@ -133,7 +133,7 @@
         }
         ::selection {
             color: #010047;
-            background: #c28700;
+            background: #ffb300;
         }
     </style>
 </head>
@@ -145,15 +145,20 @@
     <ol>
         <li>🥅 Qapı mini olur.</li>
         <li>⚽ Top mini olur.</li>
-        <li>🎯 Penaltidə qapı boş olur, oyunçu qapıya arxası dönük vəziyyətdə dabanla vurur.</li>
+        <li>⏱️ Oyun vaxtı 2 dəqiqə olur.</li>
+        <li>✌️ Oyun iki hissədən ibarət olur.</li>
+        <li>⏳ Hər hissə 1 dəqiqə olur.</li>
+        <li>⚡ Hissələr arası fasilə olmur.</li>
+        <li>🔄 Hər hissədən sonra oyunçular qapılarını dəyişirlər.</li>
+        <li>➕ Əlavə vaxt 15 saniyə olur (əgər əsas vaxt ərzində qalib müəyyən olunmazsa).</li>
+        <li>▶️ Oyunçular hər qoldan sonra topu oyuna qapıdan daxil edirlər.</li>
+        <li>⏲️ Qapıda 10 saniyədən artıq sabit qalmaq olmaz, hücuma çıxmalısınız — əks halda qol vurmaq olmaz!</li>
         <li>🟨 İki sarı vərəqə qırmızı vərəqə sayılır.</li>
         <li>🟥 Qırmızı vərəqə bir penaltiyə səbəb olur.</li>
-        <li>⏱️ Oyun vaxtı 2 dəqiqə olur.</li>
+        <li>🎯 Penaltidə qapı boş olur, oyunçu qapıya arxası dönük vəziyyətdə vurur.</li>
         <li>🏆 Hər qələbəyə 3 xal verilir.</li>
-        <li>😔 Məğlubiyyət 0 xaldır.</li>
         <li>🤝 Heç-heçə 1 xaldır.</li>
-        <li>🚫 Qapıda yatmaq olmaz!</li>
-        <li>⏳ Qapıda 10 saniyədən artıq sabit qalmaq olmaz, hücuma çıxmalısınız — əks halda qol vurmaq olmaz!</li>
+        <li>🪦 Məğlubiyyət 0 xaldır.</li>
     </ol>
 
     <div class="poll-box">
